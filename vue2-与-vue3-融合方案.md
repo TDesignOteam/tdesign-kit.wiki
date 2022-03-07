@@ -20,10 +20,6 @@
 
 老组件 `bug` 修复与新增特性依然使用 `optionsAPI`,  需要从 `vue2` 往 `vue3` 做转换。
 
-### 仓库之间的同步
-
- 🧱 TODO
-
 ## 代码转换
 
 > 转换思路
@@ -38,6 +34,37 @@ img form [gogocode](https://gogocode.io/zh/docs/specification/basic)
 5. 输出字符串形式的代码
 
 代码转换过程需要用到 `ast`, 调研相关的工具包与方案: 
+
+### 差异列表
+
+- template部分
+
+|vue2|vue3|描述|
+|-|-|-|
+|`<div slot="name">xxx</div>`|`<template #name><div>xxx</div></template>`|插槽|
+|`:props.sync`|`v-model:props`|双向绑定语法糖|
+
+- style 部分
+
+|vue2|vue3|描述|
+|-|-|-|
+|`.a :deep(.b)`|`/deep/`|深度选择器|
+
+- optionsAPI部分
+
+|vue2|vue3|描述|
+|-|-|-|
+|`$scopeSlots`|`$slots`|插槽对象|
+|`$attrs不包含class&style`|`$attrs包含class&style`|[文档](https://v3.cn.vuejs.org/guide/migration/attrs-includes-class-style.html)|
+|`$listeners`|`移除`|[文档](https://v3.cn.vuejs.org/guide/migration/listeners-removed.html#%E6%A6%82%E8%A7%88)|
+|`$children`|`移除`|[文档](https://v3.cn.vuejs.org/guide/migration/children.html)|
+|`.native 修饰符`|`移除`|[文档](https://v3.cn.vuejs.org/guide/migration/v-on-native-modifier-removed.html)|
+| `propsData` |`移除`|[文档](https://v3.cn.vuejs.org/guide/migration/props-data.html#%E6%A6%82%E8%BF%B0)|
+|`$on、$off 和 $once`|`移除`|[文档](https://v3.cn.vuejs.org/guide/migration/events-api.html#_2-x-%E8%AF%AD%E6%B3%95)|
+|`Vue.extend`|`移除，defineComponent 替代`|[文档](https://v3.cn.vuejs.org/guide/migration/global-api.html#vue-extend-%E7%A7%BB%E9%99%A4)|
+
+- compositionAPI部分
+
 
 ### [gogocode](https://github.com/thx/gogocode)
 
