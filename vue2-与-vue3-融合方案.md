@@ -6,7 +6,7 @@
 
 ## SFC 文件同步
 
-由于 `TDesign API` 的一致性，且 `vue2` 与 `vue3` 之间在 `template` 中的差异较小。 `SFC` 文件转换利用 `vue-template-compiler` 将 `SFC` 文件拆分为 后的`template`, `style` 进行同步。 在文件同步后再利用 `lint` 工具对代码进行 `format`。
+由于 `TDesign API` 的一致性，且 `vue2` 与 `vue3` 之间在 `template` 中的差异较小。 `SFC` 文件转换利用 `vue-template-compiler` 将 `SFC` 文件拆分为 后的`template`, `style` 进行同步。 在文件同步后再利用 `lint` 工具对代码进行 `format`。当前应用场景在官网文档的 `vue2/3` 之间的转换。`js` 部分针对用户群体分别用 `compositionAPI` 和 `optionsAPI` 实现。
 
 ## vue2 与 vue3 代码融合
 
@@ -65,6 +65,7 @@ img form [gogocode](https://gogocode.io/zh/docs/specification/basic)
 
 - compositionAPI部分
 
+`vue2` 使用 `@vue/compositionapi` 包。
 
 ### [gogocode](https://github.com/thx/gogocode)
 
@@ -79,4 +80,7 @@ const test1 = ast.find('xxx');
 // 生成代码
 test1.generate()
 ```
-具体实践，待续......
+
+gogocode 提供了 `vue2` 转 `vue3` 的方案，主要是针对[官网迁移指南](`https://v3.cn.vuejs.org/guide/migration/custom-elements-interop.html)之间的转换，与本项目实际应用场景差异较大。
+
+更多实践，待更新......
